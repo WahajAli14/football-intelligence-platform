@@ -646,6 +646,67 @@ after the standard reranker - see "JEV Note" under V3 for what Jev
 actually is, now that it's been identified, and why it stays deferred
 there rather than pulled into Phase 2.
 
+### 2D closure - CLOSED; EXPERIMENTAL OPT-IN RETAINED
+
+**Decision: retain cross-encoder reranking as an opt-in `retrieval_mode`,
+not the default.** `DEFAULT_RETRIEVAL_MODE` stays `"dense"`. The aggregate
+edge measured in 2D-1 (recall 0.6028 vs 0.5833) does not justify promoting
+reranking to the default when it produced two full-collapse losses on the
+same 21-question set, and 2D-2 showed the cause is the reranker's own
+selection judgment rather than something fixable by pool tuning. The
+implementation is not discarded - it is real, working code with a real
+(if inconsistent) benefit on some questions, and deleting it would throw
+away evidence a future reranker-model experiment would need as a
+comparison point.
+
+**Labeling**: `retrieval_mode="rerank"` is *experimental*, not
+production-approved. A caller selecting it explicitly should understand it
+may select worse evidence than dense on any given query - this is a known,
+measured property, not a hedge.
+
+**Implementation gap found and fixed as part of this closure**:
+`retrieval_mode` was fully wired internally (`RAGChain.retrieve`/`.ask`,
+`rag_service.py`'s `_check_document_ids_supported` already rejected
+`document_ids` combined with `"hybrid"` or `"rerank"`) but `SearchRequest`
+had no `retrieval_mode` field and `routes.py` never passed one through to
+`/search` or `/ask` - so API callers could never actually reach hybrid or
+rerank, despite both being implemented and evaluated. Fixed: `SearchRequest`
+now exposes `retrieval_mode: Literal["dense", "hybrid", "rerank"]`
+(default `"dense"`), threaded through both endpoints, with Pydantic
+validation rejecting any other value and the existing
+`_check_document_ids_supported` guard still rejecting `document_ids` +
+`"hybrid"`/`"rerank"` combinations (now reachable from the public API, so
+this guard actually matters there now).
+
+**Production-promotion criteria** (what would justify changing
+`DEFAULT_RETRIEVAL_MODE` away from `"dense"`, or recommending `"rerank"` to
+callers by default) - deliberately not "zero regressions on every
+question," since requiring that from *any* retrieval system would reject
+even a genuinely better one:
+
+1. Evaluated on a **held-out benchmark** of questions not used while
+   building or diagnosing 2D-1/2D-2 (this 23-question set is now
+   contaminated for that purpose - it drove the pool-size and diagnosis
+   decisions above).
+2. **Meaningful aggregate improvement** over dense-only on that held-out
+   set (recall/precision/MRR/nDCG), not just a marginal edge like 2D-1's.
+3. **No category-level collapse** - 2D-2's rejection was driven by
+   degradation concentrated entirely in one category (`uefa_report`); a
+   candidate replacement must not reproduce that pattern.
+4. **Regression tolerance defined before the run, not after** - frequency
+   and severity of per-question losses must stay within a limit set in
+   advance, not judged post-hoc against whatever the run happens to show.
+5. **Latency within a predefined budget** for the intended use case -
+   2D-2's +42% latency for a net quality loss is the cautionary example.
+6. **Model/config locked by name and version** before the eval run, the
+   same discipline already applied to the RAGAS judge (`gpt-4.1`,
+   `temperature=0`) and to 2D-1/2D-2's reranker
+   (`cross-encoder/ms-marco-MiniLM-L-6-v2`, pool=10) - not tuned mid-run.
+
+Until a model clears all six against a held-out set, reranking stays
+exactly as it is now: available via `retrieval_mode="rerank"`, documented
+as experimental, not the default.
+
 Measure every major retrieval change against the baseline — both RAGAS and
 the deterministic metrics from 2A.
 

@@ -67,18 +67,24 @@ Phase 1 is complete.
   `football_profiles` is already one document per team, so it adds
   nothing yet. Competition/season/page/section filtering is deferred
   indefinitely — not present in this corpus to filter on.
-- 🔶 2D (reranking) — in progress, overall keep/reject call still
-  pending. **2D-1** (rerank the deduped union of dense-top-10 and
+- ✅ 2D (reranking) — **closed: experimental opt-in retained, dense stays
+  default.** **2D-1** (rerank the deduped union of dense-top-10 and
   BM25-top-10, not RRF-fused, via `cross-encoder/ms-marco-MiniLM-L-6-v2`,
   final_k=3): small aggregate edge over dense, but with real volatility
-  underneath; Oracle Recall@3 diagnostics show the bottleneck is the
-  reranker's own selection judgment, not candidate generation or the
-  3-slot output cap. **2D-2** (candidate pool 10→20): **evaluated,
-  rejected** — union/oracle recall improved but every final-quality
-  metric got worse (more candidates just gave the already-struggling
-  reranker more distractors), plus +42% latency. `RERANK_CANDIDATE_POOL`
-  stays `10`. Full numbers in `EVAL_FINDINGS.md`. Do not add memory or
-  agents (Phase 3+) without discussing it first.
+  underneath. **2D-2** (candidate pool 10→20): evaluated, rejected — union/
+  oracle recall improved but every final-quality metric got worse (more
+  candidates just gave the already-struggling reranker more distractors),
+  plus +42% latency. `RERANK_CANDIDATE_POOL` stays `10`. Oracle Recall@3
+  diagnostics pin the bottleneck on the reranker's own selection judgment,
+  not candidate generation or the 3-slot output cap. **Decision**:
+  `retrieval_mode="rerank"` retained as an opt-in, documented-experimental
+  mode; `DEFAULT_RETRIEVAL_MODE` stays `"dense"`. `SearchRequest` now
+  exposes `retrieval_mode` (a real gap found during closure — it was wired
+  internally but never reachable from `/search`/`/ask`). Production-
+  promotion criteria for ever changing the default are recorded in
+  `PROJECT_PLAN.md`'s "2D closure" subsection. Full numbers in
+  `EVAL_FINDINGS.md`. Do not add memory or agents (Phase 3+) without
+  discussing it first.
 
 Before running a full `evals/run_eval.py` pass (generation + RAGAS judge,
 ~19 OpenAI calls per question) while iterating on a retrieval change, use

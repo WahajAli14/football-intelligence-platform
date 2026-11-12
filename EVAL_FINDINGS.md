@@ -461,3 +461,40 @@ improvement attempt should target the reranker's judgment itself - a
 different/stronger model, as its own separately-flagged experiment, not
 tuned against this same 21-question set - rather than candidate-pool
 size.
+
+## Phase 2D closed: experimental opt-in retained, dense stays default
+
+With 2D-1's result (small, volatile aggregate edge) and 2D-2's rejection
+(the bottleneck is the reranker's own judgment, not pool size) both in,
+stepped back to decide Phase 2D overall rather than chase a third
+retrieval-tuning experiment against the same 21-question set.
+
+**Decision: retain `retrieval_mode="rerank"` as opt-in, keep
+`DEFAULT_RETRIEVAL_MODE="dense"`.** The code and both experiments are kept
+(not deleted) - they're real evidence a future reranker-model comparison
+will need, and the capability does help on some questions even though it
+isn't reliable enough to be the default. Labeled explicitly as
+experimental, not production-approved.
+
+**Real implementation gap found while verifying this was actually
+reachable from the public API**: `retrieval_mode` was fully wired through
+`RAGChain.retrieve()`/`.ask()` and `rag_service.py` (whose
+`_check_document_ids_supported` guard already rejected `document_ids`
+combined with `"hybrid"` or `"rerank"`), but `SearchRequest` had no
+`retrieval_mode` field at all, and `routes.py` never passed one to
+`rag_chain.ask()` / `search_accross_sources()`. So `/search` and `/ask`
+could only ever run dense retrieval, regardless of what was implemented
+and evaluated internally - a documentation-vs-reality mismatch, not a
+design decision. Fixed as part of this closure: `SearchRequest` now has
+`retrieval_mode: Literal["dense", "hybrid", "rerank"] = "dense"`, threaded
+through both endpoints.
+
+**Production-promotion criteria recorded** (see `PROJECT_PLAN.md`'s "2D
+closure" subsection for the full list) - deliberately not "zero
+regressions on every question" (that bar would reject even a genuinely
+better model), but: held-out benchmark (this 23-question set is now
+contaminated for that purpose), meaningful aggregate improvement, no
+category-level collapse, a regression tolerance fixed *before* the run,
+a latency budget, and the model/config locked by name and version before
+evaluating - the same discipline already used for the RAGAS judge and for
+2D-1/2D-2's reranker itself.
