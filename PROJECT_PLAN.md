@@ -712,28 +712,138 @@ the deterministic metrics from 2A.
 
 ## Phase 3 - Context, Grounding and Advanced Guardrails
 
-Basic guardrails already exist from the beginning. This phase strengthens
-generation-time controls after retrieval is measurable and stable.
-
-Add:
-
-- query rewriting / expansion when justified
-- context compression
-- context/token budgeting
-- stronger citation formatting
-- anti-hallucination instructions
-- grounded-answer checks
-- answer constraints
-- graceful refusal / "insufficient information" behavior
-- prompt management and versioning
-- stronger prompt-injection defenses
-- output validation and advanced guardrails
+Basic guardrails already exist from the beginning (`LLMService._build_prompt`'s
+anti-hallucination instructions, `LLMServiceError`'s infrastructure-failure
+path). This phase strengthens generation-time controls after retrieval is
+measurable and stable (Phase 2 closed).
 
 The model should distinguish:
 
 retrieved evidence
 vs
 model-generated synthesis
+
+Sequenced 3A→3E, each building on the previous rather than run in
+isolation - structured citations have to exist before claim-support
+verification can check them, and the prompt that produces citations has
+to be versioned before a refusal-behavior measurement against it means
+anything:
+
+### 3A - Citation foundation
+
+**The concrete starting gap**: `LLMService._build_context()` builds each
+context block as `f"Title: {title}\nContent: {content}\n\n"` - it never
+includes `chunk_id`, even though `chunk_id` has been present in the
+retrieved-document dict since Phase 2A (set in `_dense_search()` in
+`rag_service.py`, passed through unchanged by `RAGChain.retrieve()`/
+`.ask()`). `_build_prompt()`'s instruction to "cite which document you're
+referencing" has never had an ID to reference - the model cannot cite a
+specific chunk with context it was never shown.
+
+**Pre-implementation check (done)**: traced `chunk_id` through
+`_dense_search()` → `RAGChain.retrieve()`/`.ask()` →
+`LLMService.generate_answer()` → `_build_context()` and confirmed it
+survives intact into the dict `_build_context()` receives - it's a
+missing-field-in-prompt-construction gap, not a propagation bug. No
+hidden rework risk.
+
+**Structured citation format, locked before implementation**:
+
+```json
+{
+  "answer": "Manchester City led counter-pressing intensity with 84% of actions occurring in the opposition half.",
+  "claims": [
+    {
+      "text": "Manchester City led counter-pressing intensity with 84% of actions occurring in the opposition half.",
+      "citation_ids": ["UCL_Technical-Report_2025_DIGITAL_chunk829"]
+    }
+  ]
+}
+```
+
+Chosen over inline markers (e.g. `[chunk_123]` in free text) because
+structured output lets citation validity be checked deterministically
+(parse the array, don't regex a model's free-form text) - the same
+"lock the parameter, then measure" discipline already applied to
+`document_ids`, `RERANK_CANDIDATE_POOL`, and `RRF_K`.
+
+**Rules locked before implementation**:
+
+- Every substantive factual claim about the football evidence must have
+  at least one citation; a claim may cite multiple chunks (cross-source
+  comparisons).
+- Citation IDs must belong to the chunks actually provided to the model
+  for that request - never invented, never carried over from a different
+  request.
+- An unsupported/partial-evidence response must explicitly acknowledge
+  the missing information; it must not invent a citation to cover for
+  evidence that isn't there.
+- An invalid structured response (fails schema validation) is never
+  silently accepted as a verified answer - report a validation failure
+  or follow a clearly defined recovery path, not a best-effort guess.
+- The prompt producing this format is versioned (a simple version string
+  recorded alongside eval results is enough at this stage) - if the
+  prompt changes between runs, citation behavior changes, and a 3A
+  before/after comparison becomes invalid without knowing that happened.
+
+**3A evaluation** - two deterministic, zero-judge metrics (one
+generation call per question, no RAGAS judge needed for these):
+
+- **Citation validity**: of the emitted `citation_ids`, what fraction
+  refer to chunk IDs that were actually in the retrieved set for that
+  question?
+- **Schema compliance**: what fraction of responses parse as valid
+  `{answer, claims: [...]}` structures at all?
+
+**Citation coverage** (of the claims that needed a citation, what
+fraction got one) is deliberately *not* a new automated judge-based
+metric yet - "does this claim require a citation" is subjective enough
+that building judge infrastructure for it now would be scope creep ahead
+of 3B. A small manual audit across the 23 questions substitutes for it:
+check whether the answer text contains unsupported/uncited assertions
+that the `claims` array omitted entirely (a model could emit a
+perfectly schema-valid, fully-cited `claims` array while still leaving
+an uncited claim in the free-text `answer` - the two aren't
+automatically consistent).
+
+### 3B - Grounding and refusal
+
+Claim-support verification (does the cited chunk's text actually support
+the claim attributed to it, not just "does the ID exist"), answer
+completeness, and insufficient-evidence handling.
+
+**Non-empty retrieval is not the same as sufficient evidence.** The
+current early return in `RAGChain.ask()` (`"No relevant documents found
+to answer the question."`) only fires when retrieval returns zero
+results - it is a valid empty-retrieval fallback, not an
+evidence-sufficiency check. A query about a team/topic outside the
+corpus (e.g. Inter Miami) still retrieves *something* (whatever's
+nearest in embedding space) - retrieval succeeds, evidence is
+insufficient, and nothing currently catches that distinction. 3B must
+add a check for this case specifically, and it must stay clearly
+separate from infrastructure failure: an infrastructure/provider failure
+(ChromaDB down, LLM timeout - `LLMServiceError`'s existing path) is a
+controlled error, never a "the evidence doesn't answer this" refusal,
+and the two must never be conflated into the same response shape. See
+"Failure Handling" above for the two failure modes this corresponds to.
+
+### 3C - Prompt and output robustness
+
+Schema error recovery and regression checks on top of 3A's versioned
+prompt and validated schema - making generation reproducible and
+resilient, not just correct on a given run.
+
+### 3D - Context optimization
+
+Token budgeting, context compression, query rewriting where justified -
+deliberately sequenced after grounding is verifiable (3A/3B), since any
+of these three can obscure the evidence trail if applied before
+citations and claim-support checks exist to catch that.
+
+### 3E - Advanced guardrails
+
+Stronger prompt-injection defenses, adversarial testing, output
+validation beyond 3A's schema check.
 
 ### Failure Handling
 

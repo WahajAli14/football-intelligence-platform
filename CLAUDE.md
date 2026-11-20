@@ -20,8 +20,42 @@ plan considers the prerequisites for it complete.
 
 ## Current phase
 
-**Phase 1 — Evaluation Baseline.** Progress per `PROJECT_PLAN.md`'s Immediate
-Execution Path:
+**Phase 3 — Context, Grounding and Advanced Guardrails, in progress.**
+Phases 1 and 2 (below) are complete.
+
+Phase 3 is broken into 3A→3E, sequenced so each builds on the last rather
+than running in the bullet-list order `PROJECT_PLAN.md`'s Phase 3 section
+originally listed them in:
+
+- 🔶 **3A — citation foundation** (in progress): structured citations
+  (`claims: [{text, citation_ids}]`) so every evidence-backed claim is
+  traceable to a specific retrieved `chunk_id`, plus the prompt
+  versioning and output-schema validation needed to make 3A's own
+  measurement reproducible. Citation *validity* (emitted IDs ⊆ retrieved
+  IDs) is deterministic and cheap to check per-run; citation *coverage*
+  (did every claim that needed one get one) is a manual spot-check for
+  now, not a new judge-based metric — that's real scope creep this early.
+- ⬜ 3B — grounding and refusal: claim-support verification, answer
+  completeness, insufficient-evidence handling (non-empty retrieval ≠
+  sufficient evidence — see `PROJECT_PLAN.md`'s Failure Handling
+  section), grounded refusal. Infrastructure failure stays a distinct,
+  separate path from a grounded refusal — `LLMServiceError` already
+  handles the former.
+- ⬜ 3C — prompt and output robustness: schema error recovery, regression
+  checks.
+- ⬜ 3D — context optimization: token budgeting, compression, query
+  rewriting where justified.
+- ⬜ 3E — advanced guardrails: prompt-injection defenses, adversarial
+  testing.
+
+RAGAS (Faithfulness/Answer Relevancy/Context Precision/Recall) cannot
+verify citation IDs, claim-level support, or refusal correctness on its
+own — those need task-specific checks added to the eval framework, not a
+replacement for RAGAS.
+
+## Phase 1 — Evaluation Baseline (complete)
+
+Progress per `PROJECT_PLAN.md`'s Immediate Execution Path:
 
 1. ✅ `evals/questions.py` — 23 test cases covering all five required
    categories (football-profile factual, UEFA-report factual, multi-context
@@ -43,7 +77,9 @@ Execution Path:
 
 Phase 1 is complete.
 
-**Phase 2 — Retrieval Quality, in progress.** Per `PROJECT_PLAN.md`:
+## Phase 2 — Retrieval Quality (complete)
+
+Per `PROJECT_PLAN.md`:
 
 - ✅ 2A — chunk lineage metadata, gold retrieval labels
   (`evals/gold_labels.py`), deterministic metrics
