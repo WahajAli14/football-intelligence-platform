@@ -126,6 +126,9 @@ async def ask_football_question(request: SearchRequest):
     return AskResponse(
         query=response["query"],
         answer=response["answer"],
+        claims=response["claims"],
+        schema_valid=response["schema_valid"],
+        citation_validity=response["citation_validity"],
         usage=UsageInfo(**response["usage"]),
         cost_usd=response["cost_usd"],
         total_docs=response["total_docs"],

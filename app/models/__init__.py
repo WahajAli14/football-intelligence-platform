@@ -10,6 +10,7 @@ from app.models.response import (
     DocumentResult,
     SearchResponse,
     AskResponse,
+    ClaimCitation,
     StatsResponse,
     StatsResetResponse
 )
@@ -24,6 +25,7 @@ __all__ = [
     "DocumentResult",
     "SearchResponse",
     "AskResponse",
+    "ClaimCitation",
     "StatsResponse",
     "StatsResetResponse"
 ]

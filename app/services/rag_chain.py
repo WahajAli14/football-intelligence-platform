@@ -96,6 +96,9 @@ class RAGChain:
             return {
                 "query": query,
                 "answer": "No relevant documents found to answer the question.",
+                "claims": [],
+                "schema_valid": None,
+                "citation_validity": None,
                 "retrieved_documents": [],
                 "total_docs": 0,
                 "usage": {
@@ -105,12 +108,15 @@ class RAGChain:
                 },
                 "cost_usd": 0.0
             }
-        
+
         answer = self.generate(query, retrieved_docs)
 
         return {
             "query": query,
             "answer": answer["answer"],
+            "claims": answer["claims"],
+            "schema_valid": answer["schema_valid"],
+            "citation_validity": answer["citation_validity"],
             "retrieved_documents": retrieved_docs,
             "total_docs": len(retrieved_docs),
             "usage": answer["usage"],

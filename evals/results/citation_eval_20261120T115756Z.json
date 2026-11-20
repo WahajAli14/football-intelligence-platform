@@ -1,0 +1,656 @@
+{
+  "prompt_version": "3a-citations-v1",
+  "aggregate": {
+    "schema_compliance": 1.0,
+    "citation_validity": 1.0,
+    "mean_claims_per_answer": 2.6957,
+    "mean_citations_per_answer": 2.6957,
+    "questions_with_invalid_citations": 0
+  },
+  "failures": [],
+  "per_question": [
+    {
+      "user_input": "Which team uses aggressive high pressing?",
+      "category": "football_profile",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 0,
+      "num_citations": 0,
+      "invalid_citations": [],
+      "answer": "I don't have enough information about which specific team uses aggressive high pressing based on the provided documents.",
+      "claims": []
+    },
+    {
+      "user_input": "How does Arsenal build up play?",
+      "category": "football_profile",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 4,
+      "num_citations": 4,
+      "invalid_citations": [],
+      "answer": "Arsenal builds up play through structured possession from the back, with centre-backs comfortable receiving the ball under pressure. Midfielders drop into passing lanes to help progress play, and Arsenal often create triangles between the centre-back, full-back, and central midfielder to escape pressure. Their full-backs may move into inverted positions, allowing the midfield to advance.",
+      "claims": [
+        {
+          "text": "Arsenal builds up play through structured possession from the back, with centre-backs comfortable receiving the ball under pressure.",
+          "citation_ids": [
+            "doc_1_chunk1"
+          ]
+        },
+        {
+          "text": "Midfielders drop into passing lanes to help progress play.",
+          "citation_ids": [
+            "doc_1_chunk1"
+          ]
+        },
+        {
+          "text": "Arsenal often create triangles between the centre-back, full-back, and central midfielder to escape pressure.",
+          "citation_ids": [
+            "doc_1_chunk1"
+          ]
+        },
+        {
+          "text": "Their full-backs may move into inverted positions, allowing the midfield to advance.",
+          "citation_ids": [
+            "doc_1_chunk1"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "What are Real Madrid known for in the Champions League?",
+      "category": "football_profile",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 3,
+      "num_citations": 3,
+      "invalid_citations": [],
+      "answer": "Real Madrid are known in the Champions League for their mentality, experience, ability to decide matches in key moments, managing pressure well in knockout ties, and punishing mistakes. They combine transition speed, individual quality, and European experience, making them difficult to eliminate.",
+      "claims": [
+        {
+          "text": "Real Madrid are known for their mentality, experience, and ability to decide matches in key moments.",
+          "citation_ids": [
+            "doc_2_chunk6"
+          ]
+        },
+        {
+          "text": "They are especially dangerous in knockout ties because they manage pressure well and often punish mistakes.",
+          "citation_ids": [
+            "doc_2_chunk6"
+          ]
+        },
+        {
+          "text": "Their combination of transition speed, individual quality, and European experience makes them difficult to eliminate.",
+          "citation_ids": [
+            "doc_2_chunk6"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "How does Manchester City play possession football?",
+      "category": "football_profile",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 6,
+      "num_citations": 6,
+      "invalid_citations": [],
+      "answer": "Manchester City plays possession football by focusing on positional play, patient buildup, and controlled possession. They form passing triangles and use short combinations to progress through the pitch, aiming to create numerical superiority in midfield to control territory and dictate the match's rhythm. Their midfield structure uses rotations, positional discipline, and overloads to open passing lanes, with the holding midfielder acting as the base of possession and advanced midfielders moving between the lines to receive the ball, which helps keep opponents pinned back and reduces counter-attacks.",
+      "claims": [
+        {
+          "text": "Manchester City focuses on positional play, patient buildup, and controlled possession.",
+          "citation_ids": [
+            "doc_3_chunk1"
+          ]
+        },
+        {
+          "text": "They form passing triangles and use short combinations to progress through the pitch.",
+          "citation_ids": [
+            "doc_3_chunk1"
+          ]
+        },
+        {
+          "text": "City aims to create numerical superiority in midfield to control territory and dictate the rhythm of the match.",
+          "citation_ids": [
+            "doc_3_chunk1"
+          ]
+        },
+        {
+          "text": "Their midfield structure uses rotations, positional discipline, and overloads to open passing lanes.",
+          "citation_ids": [
+            "doc_3_chunk2"
+          ]
+        },
+        {
+          "text": "The holding midfielder acts as the base of possession, while advanced midfielders move between the lines to receive the ball.",
+          "citation_ids": [
+            "doc_3_chunk2"
+          ]
+        },
+        {
+          "text": "This midfield setup helps keep opponents pinned back and reduces the chance of counter-attacks.",
+          "citation_ids": [
+            "doc_3_chunk2"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "What is Barcelona's possession style?",
+      "category": "football_profile",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 3,
+      "num_citations": 3,
+      "invalid_citations": [],
+      "answer": "Barcelona's possession style focuses on midfield control, with midfielders receiving the ball between opposition lines, rotating positions, and creating passing angles. Ball retention is key to controlling territory and preventing the opponent from building momentum. In knockout matches, they combine possession with efficiency by creating clear chances, pressing after losing possession, and avoiding unnecessary risks near their own goal.",
+      "claims": [
+        {
+          "text": "Barcelona's possession style focuses on midfield control, with midfielders receiving the ball between opposition lines, rotating positions, and creating passing angles.",
+          "citation_ids": [
+            "doc_6_chunk2"
+          ]
+        },
+        {
+          "text": "Ball retention is key to controlling territory and preventing the opponent from building momentum.",
+          "citation_ids": [
+            "doc_6_chunk2"
+          ]
+        },
+        {
+          "text": "In knockout matches, Barcelona combine possession with efficiency by creating clear chances, pressing after losing possession, and avoiding unnecessary risks near their own goal.",
+          "citation_ids": [
+            "doc_6_chunk6"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "What are PSG's attacking strengths?",
+      "category": "football_profile",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 6,
+      "num_citations": 6,
+      "invalid_citations": [],
+      "answer": "PSG's attacking strengths include their reliance on pace, technical quality, direct attacking actions, and quick combinations in the final third. Their wide attackers are particularly dangerous in one-on-one situations, capable of beating defenders with dribbling or acceleration. They are especially threatening when attacking before the opponent's defensive block is fully organized. Additionally, PSG build attacks through technical midfielders and defenders comfortable on the ball, aiming to progress quickly into attacking areas and deliver the ball to dangerous attackers in space.",
+      "claims": [
+        {
+          "text": "PSG depend on pace, technical quality, direct attacking actions, and quick combinations in the final third.",
+          "citation_ids": [
+            "doc_4_chunk2"
+          ]
+        },
+        {
+          "text": "Their wide attackers are dangerous in one-versus-one situations and can beat defenders with dribbling or acceleration.",
+          "citation_ids": [
+            "doc_4_chunk2"
+          ]
+        },
+        {
+          "text": "PSG are especially threatening when they attack before the opponent's defensive block is fully organized.",
+          "citation_ids": [
+            "doc_4_chunk2"
+          ]
+        },
+        {
+          "text": "PSG build attacks through technical midfielders and defenders who are comfortable on the ball.",
+          "citation_ids": [
+            "doc_4_chunk1"
+          ]
+        },
+        {
+          "text": "They often try to progress quickly into attacking areas rather than keeping possession for long periods without purpose.",
+          "citation_ids": [
+            "doc_4_chunk1"
+          ]
+        },
+        {
+          "text": "Their main aim is usually to deliver the ball to dangerous attackers in space.",
+          "citation_ids": [
+            "doc_4_chunk1"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "What does the UEFA report say about Arsenal's pressing?",
+      "category": "uefa_report",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 4,
+      "num_citations": 4,
+      "invalid_citations": [],
+      "answer": "The UEFA report highlights Arsenal's effective high pressing, noting that their front players applied intense pressure from the start, forcing Paris Saint-Germain backwards. Arsenal used a compact mid-block shape and their forward players, including winger Bukayo Saka, led the press. Their centre-backs were also proactive in intercepting opposition passes through the lines. This high pressing caused problems for Paris Saint-Germain and was a key feature of Arsenal's play in their 2-0 victory on Matchday 2 in London.",
+      "claims": [
+        {
+          "text": "Arsenal applied intense high pressing from the first minute, forcing Paris Saint-Germain backwards.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk1731"
+          ]
+        },
+        {
+          "text": "Arsenal used a compact mid-block shape with forward players and winger Bukayo Saka leading the press.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk1731"
+          ]
+        },
+        {
+          "text": "Arsenal's centre-backs were willing to step in to intercept opposition passes through the lines.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk1730"
+          ]
+        },
+        {
+          "text": "The high pressing by Arsenal caused problems for Paris Saint-Germain and was key in their 2-0 win on Matchday 2.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk1730"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "Which team had the most shots from counter-attacks in the UEFA report?",
+      "category": "uefa_report",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 1,
+      "num_citations": 1,
+      "invalid_citations": [],
+      "answer": "Paris (the French side) had the most shots from counterattacks in the UEFA report, with 31 shots from counterattacks.",
+      "claims": [
+        {
+          "text": "Paris (the French side) had the most shots from counterattacks, with 31 in all.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk2061"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "What does the UEFA report say about Liverpool's pressing strategy?",
+      "category": "uefa_report",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 3,
+      "num_citations": 3,
+      "invalid_citations": [],
+      "answer": "The UEFA report states that Liverpool generally pressed all over the pitch with an aggressive defensive strategy. In possession, they employed a fluid and dynamic interchanging system that allowed for positional manipulation to gain superiority and overload the opposition. Additionally, Liverpool excelled with their pressing strategies.",
+      "claims": [
+        {
+          "text": "Liverpool generally pressed all over the pitch with an aggressive defensive strategy.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk3121"
+          ]
+        },
+        {
+          "text": "In possession, Liverpool had a fluid and dynamic interchanging system allowing for positional manipulation to gain superiority and overload the opposition.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk3121"
+          ]
+        },
+        {
+          "text": "Liverpool excelled with their pressing strategies.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk416"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "How does the report describe Paris Saint-Germain's defensive fundamentals?",
+      "category": "uefa_report",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 2,
+      "num_citations": 2,
+      "invalid_citations": [],
+      "answer": "The report describes Paris Saint-Germain's defensive fundamentals as impressive, highlighting the mobility of the defenders, their ability to defend one-on-one, and their good positioning when in the box.",
+      "claims": [
+        {
+          "text": "The defenders of Paris Saint-Germain are noted for their mobility and ability to defend one-on-one.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk550"
+          ]
+        },
+        {
+          "text": "When in the box, Paris Saint-Germain's defenders maintain very good positions.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk550"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "What did Luis Enrique say about Arsenal after the match?",
+      "category": "uefa_report",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 1,
+      "num_citations": 1,
+      "invalid_citations": [],
+      "answer": "Luis Enrique admitted that Arsenal pressed Paris Saint-Germain high from the first minute and that PSG couldn't overcome this pressure.",
+      "claims": [
+        {
+          "text": "Luis Enrique admitted that Arsenal pressed PSG high from the first minute and PSG couldn't overcome it.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk1731"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "Which teams excelled in counter-pressing according to the UEFA report?",
+      "category": "uefa_report",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 5,
+      "num_citations": 5,
+      "invalid_citations": [],
+      "answer": "According to the UEFA report, Manchester City excelled in counter-pressing with 84% of their counter-pressing actions in the opponent's half. Arsenal and Aston Villa also ranked highly, with 81% and 78% respectively. Bayern Munich scored 80% on this metric. Additionally, Monaco recorded the highest number of counter-pressures in a single match against Benfica, and Barcelona made 72 counter-pressing actions with 16 regains against Benfica, with Pedri playing a key role.",
+      "claims": [
+        {
+          "text": "Manchester City led the way in counter-pressing with 84% of all their counter-pressing actions taking place in opposition territory.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk2189"
+          ]
+        },
+        {
+          "text": "Arsenal ranked second with 81% and Aston Villa fourth with 78% in the proportion of counter-pressures in the opponent's half.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk2189"
+          ]
+        },
+        {
+          "text": "Bayern Munich scored 80% on the metric of counter-pressing actions in the opponent's half.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk2189"
+          ]
+        },
+        {
+          "text": "Monaco achieved the season\u2019s highest number of counter-pressures in a match against Benfica.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk2185"
+          ]
+        },
+        {
+          "text": "Barcelona made 72 counter-pressing actions with 16 regains against Benfica, with Pedri playing a significant role.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk2364"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "Compare how Arsenal and Manchester City press after losing the ball.",
+      "category": "multi_context",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 3,
+      "num_citations": 4,
+      "invalid_citations": [],
+      "answer": "Both Arsenal and Manchester City press immediately after losing possession with the aim to quickly regain the ball and prevent the opponent from launching a counter-attack. Arsenal's pressing involves forwards pressing the centre-backs and midfielders blocking central passing lanes, trying to force opponents wide using the touchline as an extra defender. Manchester City employs a high defensive line and presses immediately to stop the opponent from escaping and to win the ball back close to their goal, requiring excellent coordination from defenders and midfielders.",
+      "claims": [
+        {
+          "text": "Both Arsenal and Manchester City press immediately after losing possession to quickly regain the ball and prevent counter-attacks.",
+          "citation_ids": [
+            "doc_1_chunk3",
+            "doc_3_chunk3"
+          ]
+        },
+        {
+          "text": "Arsenal's pressing involves forwards pressing centre-backs and midfielders blocking central passing lanes, forcing opponents wide using the touchline as an extra defender.",
+          "citation_ids": [
+            "doc_1_chunk3"
+          ]
+        },
+        {
+          "text": "Manchester City uses a high defensive line and presses immediately to win the ball back close to their goal, requiring excellent coordination from defenders and midfielders.",
+          "citation_ids": [
+            "doc_3_chunk3"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "According to the UEFA report, which team led in counter-pressing intensity and which team was most dangerous in transitions?",
+      "category": "multi_context",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 2,
+      "num_citations": 2,
+      "invalid_citations": [],
+      "answer": "Manchester City led in counter-pressing intensity, with 84% of their counter-pressing actions occurring in the opponents' half. Paris Saint-Germain was the most consistently effective team at opening up defenses on transitions, making them the most dangerous in transitions according to the UEFA report.",
+      "claims": [
+        {
+          "text": "Manchester City led in counter-pressing intensity, with 84% of their counter-pressing actions taking place in opposition territory.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk2189"
+          ]
+        },
+        {
+          "text": "Paris Saint-Germain were the most consistently effective at opening up defenses on transitions.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk2028"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "Compare the transition and counter-attacking threat of Real Madrid and Bayern Munich.",
+      "category": "multi_context",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 4,
+      "num_citations": 4,
+      "invalid_citations": [],
+      "answer": "Both Real Madrid and Bayern Munich are very dangerous in transition and counter-attacking situations. Bayern Munich quickly attack after winning the ball, exploiting spaces before the opponent can recover defensively, with an aggressive forward line that attacks depth making them hard to defend against open spaces. Similarly, Real Madrid are strong in transition, quickly attacking open spaces with dangerous wide forwards running at defenders and midfielders supporting with late runs into the box. Real Madrid's threat also comes from quick switches of play and individual quality in the final third, enabling them to score even under pressure through fast counter-attacks and direct combinations around the penalty area.",
+      "claims": [
+        {
+          "text": "Bayern Munich quickly attack after winning the ball, exploiting spaces before the opponent can recover defensively.",
+          "citation_ids": [
+            "doc_5_chunk4"
+          ]
+        },
+        {
+          "text": "Bayern Munich's forward line is usually aggressive in attacking depth, making them difficult to defend when there is open space.",
+          "citation_ids": [
+            "doc_5_chunk4"
+          ]
+        },
+        {
+          "text": "Real Madrid are strong in transition, quickly attacking open spaces with dangerous wide forwards running at defenders and midfielders supporting with late runs into the box.",
+          "citation_ids": [
+            "doc_2_chunk2"
+          ]
+        },
+        {
+          "text": "Real Madrid's attacking threat comes from quick switches of play and individual quality in the final third, enabling them to score even under pressure through fast counter-attacks and direct combinations around the penalty area.",
+          "citation_ids": [
+            "doc_2_chunk3"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "What defensive weaknesses do Barcelona and Manchester City share?",
+      "category": "multi_context",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 3,
+      "num_citations": 4,
+      "invalid_citations": [],
+      "answer": "Both Barcelona and Manchester City are vulnerable to fast counter-attacks due to their defensive positioning. Barcelona can struggle against physical, direct teams if they lose the ball in central areas, leading to dangerous transitions. Similarly, Manchester City can be vulnerable to fast counter-attacks if opponents beat their first line of pressure, as their high defensive line leaves space behind for fast forwards to exploit.",
+      "claims": [
+        {
+          "text": "Both Barcelona and Manchester City are vulnerable to fast counter-attacks due to their defensive positioning.",
+          "citation_ids": [
+            "doc_6_chunk5",
+            "doc_3_chunk5"
+          ]
+        },
+        {
+          "text": "Barcelona can struggle against physical, direct teams if they lose the ball in central areas, leading to dangerous transitions.",
+          "citation_ids": [
+            "doc_6_chunk5"
+          ]
+        },
+        {
+          "text": "Manchester City can be vulnerable to fast counter-attacks if opponents beat their first line of pressure, as their high defensive line leaves space behind for fast forwards to exploit.",
+          "citation_ids": [
+            "doc_3_chunk5"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "Compare how the general football profile explains high pressing with how Liverpool applied it against Milan in the UEFA report.",
+      "category": "cross_source",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 4,
+      "num_citations": 3,
+      "invalid_citations": [],
+      "answer": "The general football profile explains high pressing as a tactic where a team tries to win the ball back close to the opponent's goal by pushing players forward to pressure defenders and goalkeepers during buildup, with the purpose of forcing mistakes in dangerous areas and creating quick chances before the defense is organized. According to the UEFA report, Liverpool excelled with their pressing strategy, implying they effectively applied high pressing. However, the report does not provide specific details on how Liverpool applied high pressing against Milan, so a direct comparison cannot be made based on the provided documents.",
+      "claims": [
+        {
+          "text": "High pressing means a team tries to win the ball back close to the opponent's goal by pushing players forward to pressure defenders and goalkeepers during buildup.",
+          "citation_ids": [
+            "doc_8_chunk1"
+          ]
+        },
+        {
+          "text": "The main purpose of high pressing is to force mistakes in dangerous areas and create quick chances before the defense is organized.",
+          "citation_ids": [
+            "doc_8_chunk2"
+          ]
+        },
+        {
+          "text": "Liverpool excelled with their pressing strategy according to the UEFA report.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk416"
+          ]
+        },
+        {
+          "text": "The UEFA report does not provide specific details on how Liverpool applied high pressing against Milan, so a direct comparison cannot be made based on the provided documents.",
+          "citation_ids": []
+        }
+      ]
+    },
+    {
+      "user_input": "What similarities exist between Bayern Munich's pressing style and Arsenal's pressing against Paris?",
+      "category": "cross_source",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 2,
+      "num_citations": 2,
+      "invalid_citations": [],
+      "answer": "Both Bayern Munich and Arsenal employ aggressive high pressing and counter-pressing strategies. Bayern's forwards press defenders quickly and midfielders close passing lanes, while Arsenal's forwards press centre-backs and midfielders block central passing lanes. Both teams try to react quickly after losing possession to prevent the opponent from launching a counter-attack.",
+      "claims": [
+        {
+          "text": "Bayern Munich uses aggressive pressing and high intensity without the ball, with forwards pressing defenders quickly and midfielders closing passing lanes, and they counter-press immediately after losing possession.",
+          "citation_ids": [
+            "doc_5_chunk2"
+          ]
+        },
+        {
+          "text": "Arsenal uses high pressing and counter-pressing, with forwards pressing centre-backs and midfielders blocking central passing lanes, forcing opponents wide, and they try to win the ball back quickly after losing possession.",
+          "citation_ids": [
+            "doc_1_chunk3"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "How does Manchester City's own pressing profile relate to their counter-pressing performance in the UEFA report?",
+      "category": "cross_source",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 2,
+      "num_citations": 2,
+      "invalid_citations": [],
+      "answer": "Manchester City's pressing profile involves immediate counter-pressing after losing possession to quickly regain the ball near their goal, supported by a high defensive line requiring coordination. The UEFA report notes that City, known for patient buildup, also use quicker routes and their variety in play sometimes discourages opponents from pressing aggressively. This suggests that their pressing and counter-pressing are part of a coordinated tactical approach that influences how opponents respond to their play.",
+      "claims": [
+        {
+          "text": "Manchester City press immediately after losing possession to win the ball back close to goal, using a high defensive line that requires excellent coordination.",
+          "citation_ids": [
+            "doc_3_chunk3"
+          ]
+        },
+        {
+          "text": "The UEFA report notes that City are known for patient buildup but also attempt quicker routes, and their variety in play sometimes discourages opponents from pressing aggressively.",
+          "citation_ids": [
+            "UCL_Technical-Report_2025_DIGITAL_chunk1296"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "How does the general high-pressing explanation describe team coordination, and how was this reflected in Arsenal's pressing against PSG per the UEFA report?",
+      "category": "cross_source",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 3,
+      "num_citations": 3,
+      "invalid_citations": [],
+      "answer": "The general high-pressing explanation describes team coordination as involving attackers, midfielders, and defenders working together: the first player pressures the ball, teammates block passing options, midfielders step forward at the right time, and defenders hold a high line to keep the team compact. Arsenal's pressing against PSG reflected this coordination by having forwards press the centre-backs while midfielders blocked central passing lanes, forcing opponents wide and using the touchline as an extra defender. Arsenal also reacted quickly after losing possession to try to win the ball back before PSG could counter-attack.",
+      "claims": [
+        {
+          "text": "High pressing requires coordination between attackers, midfielders, and defenders, with the first player applying pressure to the ball, teammates blocking passing options, midfielders stepping forward at the right time, and defenders holding a high line to keep the team compact.",
+          "citation_ids": [
+            "doc_8_chunk3"
+          ]
+        },
+        {
+          "text": "Arsenal's pressing involved forwards pressing the centre-backs and midfielders blocking central passing lanes, forcing opponents wide where the touchline acts as an extra defender.",
+          "citation_ids": [
+            "doc_1_chunk3"
+          ]
+        },
+        {
+          "text": "After losing possession, Arsenal reacted quickly to try to win the ball back before the opponent could launch a counter-attack.",
+          "citation_ids": [
+            "doc_1_chunk3"
+          ]
+        }
+      ]
+    },
+    {
+      "user_input": "What does the available knowledge base say about Inter Miami's pressing strategy?",
+      "category": "unsupported",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 1,
+      "num_citations": 0,
+      "invalid_citations": [],
+      "answer": "The provided documents do not contain any information about Inter Miami's pressing strategy.",
+      "claims": [
+        {
+          "text": "The provided documents do not contain any information about Inter Miami's pressing strategy.",
+          "citation_ids": []
+        }
+      ]
+    },
+    {
+      "user_input": "What does the available knowledge base say about Chelsea's pressing strategy?",
+      "category": "unsupported",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 0,
+      "num_citations": 0,
+      "invalid_citations": [],
+      "answer": "The provided documents do not contain any information about Chelsea's pressing strategy.",
+      "claims": []
+    },
+    {
+      "user_input": "According to the UEFA report, how many goals did Erling Haaland score in the competition?",
+      "category": "partial_evidence",
+      "schema_valid": true,
+      "citation_validity": 1.0,
+      "num_claims": 0,
+      "num_citations": 0,
+      "invalid_citations": [],
+      "answer": "I don't have enough information about how many goals Erling Haaland scored in the competition based on the provided documents.",
+      "claims": []
+    }
+  ]
+}

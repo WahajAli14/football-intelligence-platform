@@ -498,3 +498,36 @@ category-level collapse, a regression tolerance fixed *before* the run,
 a latency budget, and the model/config locked by name and version before
 evaluating - the same discipline already used for the RAGAS judge and for
 2D-1/2D-2's reranker itself.
+
+## Phase 3A: structured-citation JSON truncated under the old `max_tokens`
+
+**What broke:** the first full `evals/citation_eval.py` run (23 questions,
+real `rag_chain.ask()` calls, no mock path) scored 21/23 with 2 failures:
+"Model response did not match the required structured answer schema."
+
+**Not accepted as noise:** reproduced both failures directly against the
+raw OpenAI API (not through the eval harness) with repeated retries, since
+`temperature=0.3` is non-deterministic and a single failed call proves
+nothing on its own. Every failing attempt showed `finish_reason: "length"`
+with `completion_tokens` landing exactly at the `300` cap.
+
+**Root cause:** `max_tokens=300` was a Phase 1-era value, sized for the
+old plain-text answer format. Phase 3A's structured `{answer, claims:
+[{text, citation_ids}]}` schema repeats each claim's text a second time
+inside the `claims` array, on top of the top-level `answer` string -
+roughly doubling token needs for the same content, especially for
+multi-claim, cross-source questions (the two that failed were both
+cross-source/multi-chunk UEFA-report questions). Unlike the old
+plain-text format, which degrades gracefully to a cut-off sentence when
+truncated, a response cut off mid-JSON is fully unparseable - the entire
+answer was lost, not just shortened.
+
+**Resolution:** raised `LLMService.__init__`'s `max_tokens` default from
+`300` to `700`. Verified via 8 live retries (4 attempts x the 2
+previously-failing questions) before trusting the fix - all 8 passed with
+`schema_valid=True`, actual output tokens 282-377, well under the new
+cap. Then reran the full 23-question `evals/citation_eval.py`: **23/23
+scored, 0 failed, schema_compliance=1.0, citation_validity=1.0, 0
+questions with invalid citations** - confirmed no regression, not just a
+fix for the two known failures. Results in
+`evals/results/citation_eval_20261120T115756Z.json`.
