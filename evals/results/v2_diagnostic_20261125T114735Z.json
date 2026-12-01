@@ -1,0 +1,130 @@
+{
+  "note": "Diagnostic only (Q17-20 cross-source + Q23 Haaland) under v2 collections, in-process monkeypatch, zero production impact. Not the full v2 relabeling benchmark (gated behind promotion approval).",
+  "questions": [
+    {
+      "question_id": "Q17",
+      "user_input": "Compare how the general football profile explains high pressing with how Liverpool applied it against Milan in the UEFA report.",
+      "source_ids": [
+        "football_profiles",
+        "ucl_2025"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "UCL_Technical-Report_2025_DIGITAL_chunk215",
+          "parent_id": "UCL_Technical-Report_2025_DIGITAL",
+          "text": "PRESSING\nLiverpool and Atalanta both excelled\nwith their pressing strategies"
+        },
+        {
+          "chunk_id": "doc_8_chunk0",
+          "parent_id": "doc_8",
+          "text": "High Pressing Explanation\nDefinition:\nHigh pressing means a team tries to win the ball back close to the opponent's goal. Instead of dropping deep and defending near their own box, the team pushes players forward to pressure defenders and goalkeepers during buildup."
+        },
+        {
+          "chunk_id": "doc_8_chunk1",
+          "parent_id": "doc_8",
+          "text": "Purpose:\nThe main purpose of high pressing is to force mistakes in dangerous areas. If a team wins the ball close to the opponent's goal, it can create a chance quickly before the defence is organized. High pressing can also stop the opponent from building attacks calmly."
+        }
+      ]
+    },
+    {
+      "question_id": "Q18",
+      "user_input": "What similarities exist between Bayern Munich's pressing style and Arsenal's pressing against Paris?",
+      "source_ids": [
+        "football_profiles",
+        "ucl_2025"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_5_chunk1",
+          "parent_id": "doc_5",
+          "text": "Pressing:\nBayern are known for aggressive pressing and high intensity without the ball. Their forwards try to pressure defenders quickly, while midfielders step forward to close passing lanes. When Bayern lose possession, they often counter-press immediately to stop the opponent from transitioning into attack."
+        },
+        {
+          "chunk_id": "doc_1_chunk2",
+          "parent_id": "doc_1",
+          "text": "Pressing:\nArsenal are strong in high pressing and counter-pressing. When the opponent tries to build from the back, Arsenal's forwards press the centre-backs while midfielders block central passing lanes. The team tries to force opponents wide, where the touchline acts as an extra defender. After losing possession, Arsenal often react quickly and try to win the ball back before the opponent can launch a counter-attack."
+        },
+        {
+          "chunk_id": "UCL_Technical-Report_2025_DIGITAL_chunk420",
+          "parent_id": "UCL_Technical-Report_2025_DIGITAL",
+          "text": "o defend. It\u2019s difficult\nto press as they overload centrally and in Arsenal\u2019s case,\nthere were moments they seemed hesitant about\npushing up from midfield as there were so many Paris\nplayers in the pockets. They have threats in behind the\nback line and also between the back line and midfield, so\nit's hard to go high on them.\u201d"
+        }
+      ]
+    },
+    {
+      "question_id": "Q19",
+      "user_input": "How does Manchester City's own pressing profile relate to their counter-pressing performance in the UEFA report?",
+      "source_ids": [
+        "football_profiles",
+        "ucl_2025"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_3_chunk2",
+          "parent_id": "doc_3",
+          "text": "Pressing:\nManchester City press immediately after losing possession. This counter-press is designed to stop the opponent from escaping and to win the ball back close to goal. Their high defensive line allows them to keep pressure on the opponent, but it also requires excellent coordination from defenders and midfielders."
+        },
+        {
+          "chunk_id": "UCL_Technical-Report_2025_DIGITAL_chunk603",
+          "parent_id": "UCL_Technical-Report_2025_DIGITAL",
+          "text": "Manchester City have a goalkeeper, Ederson, who once recorded\nan assist in the UEFA Champions League with a long pass up the\npitch, in open play, for scorer Raheem Sterling. City, while known\nfor their patient build-up, are not afraid to attempt a quicker route\nand it was noticeable that their opponents dropped off in some\ngames, which raises the question whether City\u2019s variety discouraged\nteams from pressing aggressively against them at times."
+        },
+        {
+          "chunk_id": "UCL_Technical-Report_2025_DIGITAL_chunk835",
+          "parent_id": "UCL_Technical-Report_2025_DIGITAL",
+          "text": "The chart below shows the teams who carried out the highest\nproportion of counter-pressures in their opponents\u2019 half, with\nManchester City leading the way, with 84% of all their counterpressing actions taking place in opposition territory.\nThere are three English clubs among the top four, with Arsenal\n(81%) ranked second and Aston Villa (78%) fourth. Bayern\nscored highly on this metric too (80%)."
+        }
+      ]
+    },
+    {
+      "question_id": "Q20",
+      "user_input": "How does the general high-pressing explanation describe team coordination, and how was this reflected in Arsenal's pressing against PSG per the UEFA report?",
+      "source_ids": [
+        "football_profiles",
+        "ucl_2025"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_8_chunk2",
+          "parent_id": "doc_8",
+          "text": "Team Coordination:\nHigh pressing requires coordination between attackers, midfielders, and defenders. The first player applies pressure to the ball, while teammates block nearby passing options. Midfielders must step forward at the right time, and defenders must hold a high line to keep the team compact."
+        },
+        {
+          "chunk_id": "doc_4_chunk3",
+          "parent_id": "doc_4",
+          "text": "Pressing:\nPSG can press aggressively in certain phases, especially after losing possession near the opponent's goal. However, their pressing consistency depends on the match situation and the balance of the team. If the forwards do not press together, opponents may find space in midfield."
+        },
+        {
+          "chunk_id": "doc_1_chunk2",
+          "parent_id": "doc_1",
+          "text": "Pressing:\nArsenal are strong in high pressing and counter-pressing. When the opponent tries to build from the back, Arsenal's forwards press the centre-backs while midfielders block central passing lanes. The team tries to force opponents wide, where the touchline acts as an extra defender. After losing possession, Arsenal often react quickly and try to win the ball back before the opponent can launch a counter-attack."
+        }
+      ]
+    },
+    {
+      "question_id": "Q23",
+      "user_input": "According to the UEFA report, how many goals did Erling Haaland score in the competition?",
+      "source_ids": [
+        "football_profiles",
+        "ucl_2025"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "UCL_Technical-Report_2025_DIGITAL_chunk869",
+          "parent_id": "UCL_Technical-Report_2025_DIGITAL",
+          "text": "h seven goals from set plays \u2013 32%\nof their total.\nThe chart below also shows that Real Madrid, the defending\nchampions, were among the four teams who conceded the next-"
+        },
+        {
+          "chunk_id": "UCL_Technical-Report_2025_DIGITAL_chunk506",
+          "parent_id": "UCL_Technical-Report_2025_DIGITAL",
+          "text": "T E CH NICAL ANALY SI S\nGOALSCORING\nBarcelona outscored the rest in a campaign\nfeaturing a record goals-per-game rate and\nplenty of early strikes from Paris Saint-Germain\nThere were 618 goals scored in the 2024/25 campaign \u2013 a total\nwhich, across the 189 fixtures played, translated to a rate of 3.27\ngoals per match. This was the fourth time this decade that the\nscoring rate had reached or surpassed three goals per game a"
+        },
+        {
+          "chunk_id": "UCL_Technical-Report_2025_DIGITAL_chunk508",
+          "parent_id": "UCL_Technical-Report_2025_DIGITAL",
+          "text": "3.27 28\nGoals per match\nMinutes per goal"
+        }
+      ]
+    }
+  ]
+}
